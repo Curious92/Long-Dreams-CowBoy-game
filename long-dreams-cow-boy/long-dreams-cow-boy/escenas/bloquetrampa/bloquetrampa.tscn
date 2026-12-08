@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d0fpfmahbc4q8"]
+
+[ext_resource type="Texture2D" uid="uid://6o4pdfn0ojyh" path="res://texturas/set1.png" id="1_7hnyb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvhbo"]
+atlas = ExtResource("1_7hnyb")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ifow5"]
+size = Vector2(16, 16)
+
+[node name="Area2D" type="Area2D" unique_id=1175582245]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=411224387]
+texture = SubResource("AtlasTexture_wvhbo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1280245611]
+shape = SubResource("RectangleShape2D_ifow5")

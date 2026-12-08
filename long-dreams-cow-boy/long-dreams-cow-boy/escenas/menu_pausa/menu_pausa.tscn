@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d0hekpcd3c165"]
+
+[ext_resource type="Theme" uid="uid://ccq3pt636h36h" path="res://temas/tema_menu.tres" id="1_xjpvb"]
+[ext_resource type="Script" uid="uid://b7j8c8x1oxr57" path="res://escenas/escena_principal/controlador_pausa.gd" id="2_5q22x"]
+
+[node name="ControladorPausa" type="Control" unique_id=695885218 node_paths=PackedStringArray("_res_but", "_exit_but")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_5q22x")
+_res_but = NodePath("ColorRect/CenterContainer/VBoxContainer/Resume_pause_game")
+_exit_but = NodePath("ColorRect/CenterContainer/VBoxContainer/Exit_pause_menu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=125970745]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_xjpvb")
+color = Color(0.14901961, 0.14901961, 0.14901961, 0.24313726)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=1165787164]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/CenterContainer" unique_id=1090582190]
+layout_mode = 2
+tooltip_text = "
+"
+alignment = 1
+
+[node name="Resume_pause_game" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1734688308]
+layout_mode = 2
+text = "Resume Game"
+
+[node name="Exit_pause_menu" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1750476114]
+layout_mode = 2
+text = "Exit"

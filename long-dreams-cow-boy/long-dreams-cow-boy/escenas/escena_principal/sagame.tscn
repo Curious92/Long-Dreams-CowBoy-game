@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://boglsolwsj560"]
+
+[ext_resource type="PackedScene" uid="uid://bu5ro2t7bbjv6" path="res://escenas/nivel_1/nivel_1.tscn" id="1_oyfuh"]
+[ext_resource type="Script" uid="uid://cjdbb1rbc341p" path="res://escenas/escena_principal/sagame.gd" id="1_xuo16"]
+[ext_resource type="PackedScene" uid="uid://d0hekpcd3c165" path="res://escenas/menu_pausa/menu_pausa.tscn" id="3_xcvca"]
+
+[node name="game" type="Node2D" unique_id=710864078]
+script = ExtResource("1_xuo16")
+niveles = Array[PackedScene]([ExtResource("1_oyfuh")])
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=790026036]
+process_mode = 3
+
+[node name="MenuPausa" parent="CanvasLayer" unique_id=2019347083 instance=ExtResource("3_xcvca")]

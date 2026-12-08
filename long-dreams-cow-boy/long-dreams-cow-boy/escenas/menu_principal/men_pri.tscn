@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dmfoieq88cgc7"]
+
+[ext_resource type="Theme" uid="uid://ccq3pt636h36h" path="res://temas/tema_menu.tres" id="1_ero3q"]
+[ext_resource type="Script" uid="uid://das2qaecjfy2b" path="res://escenas/menu_principal/men_pri.gd" id="1_y38ht"]
+[ext_resource type="Script" uid="uid://jprrtoijt434" path="res://escenas/menu_principal/boton_jugar.gd" id="3_f7hb2"]
+[ext_resource type="AudioStream" uid="uid://qxkeqjfa47rb" path="res://sounds/hoverSound.wav" id="3_p4e77"]
+[ext_resource type="Script" uid="uid://drqme6voigpy1" path="res://escenas/menu_principal/boton_salir.gd" id="3_sma36"]
+[ext_resource type="AudioStream" uid="uid://bqcbdlvesj1xw" path="res://sounds/selectSound.wav" id="4_yv000"]
+[ext_resource type="Script" uid="uid://cy276h6h3g826" path="res://escenas/menu_principal/boton_cargar.gd" id="5_yv000"]
+[ext_resource type="PackedScene" uid="uid://boglsolwsj560" path="res://escenas/escena_principal/sagame.tscn" id="6_rs0sj"]
+
+[node name="MenPri" type="Control" unique_id=1590001321 node_paths=PackedStringArray("load", "play", "exit")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y38ht")
+tween_intensity = 1.2
+tween_duration = 1.2
+load = NodePath("BoxContainer/boton_cargar")
+play = NodePath("BoxContainer/boton_jugar")
+exit = NodePath("BoxContainer/boton_salir")
+
+[node name="Label" type="Label" parent="." unique_id=1331722024]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.102000006
+offset_left = -388.0
+offset_top = 24.0
+offset_right = 413.0
+offset_bottom = 23.904
+grow_horizontal = 2
+theme = ExtResource("1_ero3q")
+text = "Long Dreams Cow-Boy"
+
+[node name="BoxContainer" type="VBoxContainer" parent="." unique_id=499791581]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -117.5
+offset_right = 421.0
+offset_bottom = 117.5
+grow_vertical = 2
+theme_override_constants/separation = 35
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="BoxContainer" unique_id=1729934124]
+stream = ExtResource("3_p4e77")
+
+[node name="SelectSound" type="AudioStreamPlayer" parent="BoxContainer" unique_id=1302928111]
+stream = ExtResource("4_yv000")
+volume_db = -6.129
+
+[node name="boton_jugar" type="Button" parent="BoxContainer" unique_id=408677000 node_paths=PackedStringArray("select_sound", "_hover_sound")]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("1_ero3q")
+text = "PLAY"
+script = ExtResource("3_f7hb2")
+select_sound = NodePath("../SelectSound")
+sagame = ExtResource("6_rs0sj")
+_hover_sound = NodePath("../HoverSound")
+
+[node name="boton_cargar" type="Button" parent="BoxContainer" unique_id=1258015495 node_paths=PackedStringArray("select_sound", "_hover_sound")]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("1_ero3q")
+text = "LOAD SAVE"
+script = ExtResource("5_yv000")
+select_sound = NodePath("../SelectSound")
+_hover_sound = NodePath("../HoverSound")
+
+[node name="boton_salir" type="Button" parent="BoxContainer" unique_id=1633562129 node_paths=PackedStringArray("_hover_sound", "select_sound")]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("1_ero3q")
+text = "EXIT GAME"
+script = ExtResource("3_sma36")
+_hover_sound = NodePath("../HoverSound")
+select_sound = NodePath("../SelectSound")
+
+[connection signal="mouse_entered" from="BoxContainer/boton_jugar" to="BoxContainer/boton_jugar" method="_on_mouse_entered"]
+[connection signal="pressed" from="BoxContainer/boton_jugar" to="BoxContainer/boton_jugar" method="_on_pressed"]
+[connection signal="mouse_entered" from="BoxContainer/boton_cargar" to="BoxContainer/boton_cargar" method="_on_mouse_entered"]
+[connection signal="pressed" from="BoxContainer/boton_cargar" to="BoxContainer/boton_cargar" method="_on_pressed"]
+[connection signal="mouse_entered" from="BoxContainer/boton_salir" to="BoxContainer/boton_salir" method="_on_mouse_entered"]
+[connection signal="pressed" from="BoxContainer/boton_salir" to="BoxContainer/boton_salir" method="_on_pressed"]
