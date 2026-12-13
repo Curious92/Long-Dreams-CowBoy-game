@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c4bvjr6omjmg6"]
+
+[ext_resource type="Script" uid="uid://bd1tcrhcqc1l3" path="res://area_2d.gd" id="1_gw56g"]
+[ext_resource type="PackedScene" uid="uid://24bttuhqbx60" path="res://escenas/Caja/caja.tscn" id="2_7414n"]
+[ext_resource type="Texture2D" uid="uid://ycmtso2q6d0d" path="res://texturas/set2.png" id="3_7414n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gw56g"]
+atlas = ExtResource("3_7414n")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7414n"]
+atlas = ExtResource("3_7414n")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjmqp"]
+size = Vector2(16, 7)
+
+[node name="BotonCaja" type="Area2D" unique_id=1867443372 node_paths=PackedStringArray("_sprite")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gw56g")
+caja_escena = ExtResource("2_7414n")
+textura_presionado = SubResource("AtlasTexture_gw56g")
+_sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1093373590]
+texture = SubResource("AtlasTexture_7414n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1662696738]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_kjmqp")

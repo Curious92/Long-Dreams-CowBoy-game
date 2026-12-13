@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bmtu2xe7pwnuc"]
+
+[ext_resource type="VideoStream" uid="uid://s5plsebvjq8j" path="res://assets/josehistoriavideo.ogv" id="1_m22rq"]
+[ext_resource type="Script" uid="uid://bchpw8k0p6npe" path="res://escenas/intro/intro.gd" id="2_24l3y"]
+[ext_resource type="PackedScene" uid="uid://boglsolwsj560" path="res://escenas/escena_principal/sagame.tscn" id="3_6ld41"]
+[ext_resource type="AudioStream" uid="uid://bdfwmh6ramx5i" path="res://sounds/01.Design-_feat.-Kimbra_.mp3.wav" id="4_6ld41"]
+
+[node name="INTRO" type="VideoStreamPlayer" unique_id=750867980]
+process_mode = 3
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+stream = ExtResource("1_m22rq")
+speed_scale = 0.75
+autoplay = true
+expand = true
+script = ExtResource("2_24l3y")
+sagame = ExtResource("3_6ld41")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1489680939]
+stream = ExtResource("4_6ld41")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

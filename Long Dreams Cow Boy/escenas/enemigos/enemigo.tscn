@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://csito6agb8h2t"]
+
+[ext_resource type="Script" uid="uid://di6ergbtgnx3f" path="res://escenas/enemigos/enemigo.gd" id="1_6e5jk"]
+[ext_resource type="Texture2D" uid="uid://cm6ydo37tf05l" path="res://texturas/Batlee2.png" id="2_6e5jk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2xktg"]
+size = Vector2(38, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsrlj"]
+atlas = ExtResource("2_6e5jk")
+region = Rect2(0, 0, 438, 329)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vkjxu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsrlj")
+}],
+"loop": 1,
+"name": &"quietito",
+"speed": 5.0
+}]
+
+[node name="Enemigo" type="CharacterBody2D" unique_id=549651817 node_paths=PackedStringArray("animacion")]
+script = ExtResource("1_6e5jk")
+animacion = NodePath("AnimatedSprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=52437991]
+position = Vector2(3, 4.5)
+shape = SubResource("RectangleShape2D_2xktg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1395877217]
+show_behind_parent = true
+scale = Vector2(0.1, 0.084)
+sprite_frames = SubResource("SpriteFrames_vkjxu")
+animation = &"quietito"
+
+[node name="PlatformDetector" type="RayCast2D" parent="." unique_id=2003930332]
+
+[node name="FloorDetectorLeft" type="RayCast2D" parent="." unique_id=1085401138]
+
+[node name="FloorDetectorRight" type="RayCast2D" parent="." unique_id=788680823]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://boglsolwsj560"]
+
+[ext_resource type="PackedScene" uid="uid://bu5ro2t7bbjv6" path="res://escenas/nivel_1/nivel_1.tscn" id="1_oyfuh"]
+[ext_resource type="Script" uid="uid://cjdbb1rbc341p" path="res://escenas/escena_principal/sagame.gd" id="1_xuo16"]
+[ext_resource type="PackedScene" uid="uid://1bq6d8my42yv" path="res://escenas/controlador_partida/controlador_partida.tscn" id="2_xcvca"]
+[ext_resource type="PackedScene" uid="uid://duguiqfktvixk" path="res://escenas/nivel_2/nivel_2.tscn" id="3_sofvc"]
+[ext_resource type="PackedScene" uid="uid://d0hekpcd3c165" path="res://escenas/menu_pausa/menu_pausa.tscn" id="3_xcvca"]
+[ext_resource type="PackedScene" uid="uid://benyhjluk8gr3" path="res://escenas/nivel_3/nivel_3.tscn" id="4_ewva6"]
+[ext_resource type="AudioStream" uid="uid://cm0xmuv8sw31m" path="res://sounds/grito juego2.mp3" id="5_vwfpv"]
+
+[node name="game" type="Node2D" unique_id=710864078 node_paths=PackedStringArray("controlador_partida", "sonido_muerte")]
+script = ExtResource("1_xuo16")
+niveles = Array[PackedScene]([ExtResource("1_oyfuh"), ExtResource("3_sofvc"), null, ExtResource("4_ewva6")])
+controlador_partida = NodePath("ControladorPartida")
+sonido_muerte = NodePath("SonidoMuerte")
+
+[node name="SonidoMuerte" type="AudioStreamPlayer2D" parent="." unique_id=1134664666]
+stream = ExtResource("5_vwfpv")
+volume_db = -10.0
+pitch_scale = 2.0
+
+[node name="ControladorPartida" parent="." unique_id=352366177 instance=ExtResource("2_xcvca")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=790026036]
+process_mode = 3
+
+[node name="MenuPausa" parent="CanvasLayer" unique_id=2019347083 instance=ExtResource("3_xcvca")]

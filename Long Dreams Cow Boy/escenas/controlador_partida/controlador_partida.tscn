@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://1bq6d8my42yv"]
+
+[ext_resource type="Script" uid="uid://c130f85br0h5y" path="res://controlador_partida.gd" id="1_rbj2b"]
+[ext_resource type="Resource" uid="uid://le306l1ohvc8" path="res://Scripts/guardado.tres" id="2_ehtdr"]
+
+[node name="ControladorPartida" type="Node" unique_id=352366177]
+script = ExtResource("1_rbj2b")
+guardado = ExtResource("2_ehtdr")

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://fklaq7xoah0e"]
+
+[ext_resource type="Script" uid="uid://pmha5qsyvyrk" path="res://jefe.gd" id="1_pqbju"]
+[ext_resource type="Texture2D" uid="uid://posoe3th1u05" path="res://texturas/malo.png" id="2_x86od"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jiyl"]
+atlas = ExtResource("2_x86od")
+region = Rect2(180, 0, 180, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hi2hp"]
+atlas = ExtResource("2_x86od")
+region = Rect2(0, 96, 180, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wvhbo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3jiyl")
+}],
+"loop": 1,
+"name": &"atacado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hi2hp")
+}],
+"loop": 1,
+"name": &"caminar",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ifow5"]
+size = Vector2(160, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8oy33"]
+size = Vector2(49.81479, 157.40738)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abi3o"]
+size = Vector2(268.51846, 4.6296654)
+
+[node name="Jefe" type="CharacterBody2D" unique_id=701297184 node_paths=PackedStringArray("_sprite", "_area_daño", "_cabeza")]
+scale = Vector2(0.6, 0.6)
+collision_layer = 0
+script = ExtResource("1_pqbju")
+_sprite = NodePath("Sprite2D")
+"_area_daño" = NodePath("Area")
+_cabeza = NodePath("Area2D2")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=723590111]
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_wvhbo")
+animation = &"caminar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1779735718]
+position = Vector2(-10, 0)
+scale = Vector2(0.6, 0.6)
+shape = SubResource("RectangleShape2D_ifow5")
+
+[node name="Area" type="Area2D" parent="." unique_id=1560508494]
+scale = Vector2(0.6, 0.6)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=526331518]
+position = Vector2(48.944458, 4.6359173e-06)
+scale = Vector2(0.6000002, 0.6000002)
+shape = SubResource("RectangleShape2D_8oy33")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area" unique_id=1936031154]
+position = Vector2(-80.55554, 0)
+scale = Vector2(0.6000002, 0.6000002)
+shape = SubResource("RectangleShape2D_8oy33")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1924167567]
+scale = Vector2(0.6, 0.6)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=704818063]
+position = Vector2(-16.666677, -45.83335)
+scale = Vector2(0.6000002, 0.6000002)
+shape = SubResource("RectangleShape2D_abi3o")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bmoc5eaqyepxw"]
+
+[ext_resource type="VideoStream" uid="uid://dk52nita6skt7" path="res://desierto.ogv" id="1_vdxy7"]
+[ext_resource type="Script" uid="uid://bue5tupjm6rpr" path="res://escenas/cinematica_final/escena_final.gd" id="2_vetj6"]
+[ext_resource type="PackedScene" uid="uid://benyhjluk8gr3" path="res://escenas/nivel_3/nivel_3.tscn" id="3_yv3wc"]
+
+[node name="EscenaFinal" type="VideoStreamPlayer" unique_id=406050369]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_vdxy7")
+autoplay = true
+script = ExtResource("2_vetj6")
+nivel_3 = ExtResource("3_yv3wc")
+
+[connection signal="finished" from="." to="." method="_on_finished"]
