@@ -1,0 +1,11 @@
+Fonts: Casady & Greene
+Sounds: SpiceProgram
+phiIRaco
+ZeltBolt
+LittleRobotSoundFactory
+Code for the enemies: Godot Foundation
+Songs: Cory wong, sell by date
+Dirty loops & Cory wong, ZAP
+0.1 design cory wong (feat. Kimbra)
+deqsterslab
+Textures: Elthen's Pixel Art Shop
